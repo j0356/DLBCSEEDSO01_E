@@ -1,0 +1,41 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="page-heading">
+  <p class="eyebrow">Campus voice</p>
+  <h1>Course feedback</h1>
+  <p>Submit fictional feedback for this disposable local lab.</p>
+</section>
+
+<% if (submitted) { %>
+  <p class="success-message" role="status">Feedback added to this temporary session.</p>
+<% } %>
+
+<div class="two-column-layout">
+  <form class="panel form-panel" action="/feedback" method="post">
+    <h2>Add feedback</h2>
+    <label for="name">Display name</label>
+    <input id="name" name="name" maxlength="60" required>
+
+    <label for="course">Course</label>
+    <input id="course" name="course" maxlength="100" required>
+
+    <label for="message">Feedback</label>
+    <textarea id="message" name="message" rows="5" maxlength="500" required></textarea>
+
+    <button class="button primary" type="submit">Submit feedback</button>
+  </form>
+
+  <section class="panel" aria-labelledby="recent-feedback">
+    <h2 id="recent-feedback">Recent feedback</h2>
+    <div class="feedback-list">
+      <% feedbackEntries.forEach((entry) => { %>
+        <article class="feedback-entry">
+          <p><%= entry.message %></p>
+          <small><strong><%= entry.name %></strong> / <%= entry.course %></small>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

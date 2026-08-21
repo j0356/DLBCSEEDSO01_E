@@ -1,0 +1,33 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="page-heading">
+  <p class="eyebrow">Feedback archive</p>
+  <h1>Search submissions</h1>
+  <p>Search fictional feedback by course, contributor, or topic.</p>
+</section>
+
+<form class="search-form" action="/search" method="get">
+  <label for="q">Search term</label>
+  <div class="search-row">
+    <input id="q" name="q" value="<%= query %>" placeholder="Try a course or topic">
+    <button class="button primary" type="submit">Search</button>
+  </div>
+</form>
+
+<% if (query) { %>
+  <section class="panel search-results">
+    <h2>Results for "<%- query %>"</h2>
+    <% if (results.length) { %>
+      <% results.forEach((entry) => { %>
+        <article class="feedback-entry">
+          <p><%= entry.message %></p>
+          <small><strong><%= entry.name %></strong> / <%= entry.course %></small>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p>No matching feedback was found.</p>
+    <% } %>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

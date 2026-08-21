@@ -1,0 +1,4 @@
+Welcome to the Campus Feedback Portal security lab.
+
+This fictional file is safe to display during normal application testing.
+No personal information or credentials should be stored in this directory.

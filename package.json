@@ -1,0 +1,19 @@
+{
+  "name": "iu-devsecops-vulnerable-webapp-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A vulnerable Node.js web application created for IU Task 1.2.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ejs": "3.1.6",
+    "express": "4.17.1",
+    "lodash": "4.17.20"
+  }
+}

@@ -1,0 +1,24 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="page-heading">
+  <p class="eyebrow">Security exercise</p>
+  <h1>Network diagnostics</h1>
+  <p>Runs a short connectivity check from this local laboratory application.</p>
+</section>
+
+<form class="search-form" action="/lab/diagnostics" method="get">
+  <label for="host">Host</label>
+  <div class="search-row">
+    <input id="host" name="host" value="<%= host %>" placeholder="127.0.0.1">
+    <button class="button primary" type="submit">Run check</button>
+  </div>
+</form>
+
+<% if (output || error) { %>
+  <section class="panel output-panel">
+    <h2>Command output</h2>
+    <pre><%= output || error %></pre>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>
