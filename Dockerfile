@@ -1,14 +1,20 @@
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 
 WORKDIR /app
 
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends iputils-ping \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache iputils
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev \
-    && npm cache clean --force
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm \
+      /usr/local/lib/node_modules/corepack \
+      /opt/yarn-v* \
+    && rm -f /usr/local/bin/npm \
+      /usr/local/bin/npx \
+      /usr/local/bin/corepack \
+      /usr/local/bin/yarn \
+      /usr/local/bin/yarnpkg
 
 COPY --chown=node:node app.js ./
 COPY --chown=node:node public ./public
